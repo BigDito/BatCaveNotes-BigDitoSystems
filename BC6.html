@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wayne Tech - Central POLI-UPE</title>
+    <!-- Google Fonts para um visual moderno e limpo -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #0d0d0f;
+            --card-bg: #16161a;
+            --bat-yellow: #ffb703;
+            --bat-accent: #ffb703;
+            --text-color: #f1f1f1;
+            --text-dim: #a0a0a5;
+            --border-color: #2a2a30;
+            --poli-blue: #0056b3; /* Cor institucional complementar da UPE */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ANIMAÇÃO DE ENTRADA: MORCEGOS */
+        #bat-intro-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            z-index: 9999;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease-out;
+        }
+
+        .bat-particle {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffb703'%3E%3Cpath d='M12 2C11.5 4 10 5 8.5 5.5 7 6 5 5.5 3 5c0 3 1.5 6 3.5 7.5 2 1.5 4.5 1 5.5-.5.5.5.8.5 1.3 0 1 1.5 3.5 2 5.5.5 2-1.5 3.5-4.5 3.5-7.5-2 .5-4 .5-5.5 0C14 5 12.5 4 12 2z'/%3E%3C/svg%3E") no-repeat center/contain;
+            opacity: 0;
+            transform: scale(0.5);
+            animation: flyBat 1.8s forwards ease-in-out;
+        }
+
+        @keyframes flyBat {
+            0% {
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y)) scale(1.5) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(180deg, #050505 0%, var(--card-bg) 100%);
+            border-bottom: 2px solid var(--border-color);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Logo POLI-UPE */
+        .poli-logo {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .poli-logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: bold;
+            color: #fff;
+            letter-spacing: 1px;
+            border-left: 4px solid var(--bat-yellow);
+            padding-left: 10px;
+        }
+
+        .poli-subtext {
+            font-size: 10px;
+            color: var(--text-dim);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding-left: 10px;
+        }
+
+        /* Símbolo do Batman no Header */
+        .bat-logo-header {
+            width: 70px;
+            height: 40px;
+            fill: var(--bat-yellow);
+            filter: drop-shadow(0 0 8px rgba(255, 183, 3, 0.6));
+            animation: pulse 2.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { filter: drop-shadow(0 0 4px rgba(255, 183, 3, 0.4)); }
+            100% { filter: drop-shadow(0 0 12px rgba(255, 183, 3, 0.8)); }
+        }
+
+        /* BOTÕES DE NAVEGAÇÃO */
+        .nav-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background-color: #202024;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--bat-yellow);
+            color: var(--bat-yellow);
+            box-shadow: 0 0 8px rgba(255, 183, 3, 0.3);
+        }
+
+        .nav-btn.active {
+            background-color: var(--bat-yellow);
+            color: #000;
+            border-color: var(--bat-yellow);
+        }
+
+        /* CONTAINER PRINCIPAL */
+        main {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section-panel {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        .section-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--bat-yellow);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        /* TASKBAR GLOBAL */
+        .taskbar-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .taskbar-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--bat-yellow);
+            text-transform: uppercase;
+        }
+
+        .taskbar-items {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .task-badge {
+            background-color: #202024;
+            border: 1px solid var(--border-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .task-badge.done {
+            border-color: #2ec4b6;
+            color: #2ec4b6;
+        }
+
+        /* DIÁRIO DO BATMAN */
+        .diary-textarea {
+            width: 100%;
+            height: 350px;
+            background-color: #121214;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: #70e000; /* Linhas de Terminal Wayne Link */
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            font-size: 16px;
+            line-height: 1.6;
+            resize: vertical;
+        }
+
+        .diary-textarea:focus {
+            outline: none;
+            border-color: var(--bat-yellow);
+            box-shadow: 0 0 10px rgba(255, 183, 3, 0.2);
+        }
+
+        /* SISTEMA FINANCEIRO / ACADEMIA GRID */
+        .finance-grid, .workout-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .finance-grid, .workout-grid, .study-grid { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .finance-summary, .workout-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .summary-box {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            background-color: #121214;
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-box.recipe { border-color: #2ec4b6; color: #2ec4b6; }
+        .summary-box.expense { border-color: #e71d36; color: #e71d36; }
+        .summary-box.total { border-color: var(--bat-yellow); color: var(--bat-yellow); }
+        .summary-box.workout-count { border-color: var(--bat-yellow); color: var(--bat-yellow); }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: #121214;
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--bat-yellow);
+        }
+
+        .btn {
+            background-color: var(--bat-yellow);
+            color: #000;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn:hover { background-color: #e5a400; }
+
+        .transaction-list, .workout-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .transaction-item, .workout-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+        }
+
+        .transaction-item.income { border-left: 4px solid #2ec4b6; }
+        .transaction-item.expense { border-left: 4px solid #e71d36; }
+
+        /* ESTUDOS (MATÉRIAS E CHECKLIST) */
+        .study-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        .subject-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .subject-item {
+            background-color: #121214;
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .subject-item:hover, .subject-item.active {
+            border-color: var(--bat-yellow);
+            background-color: #1e1e22;
+        }
+
+        .task-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .study-task-item, .workout-task-item {
+            background-color: #121214;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .study-task-item.completed, .workout-task-item.completed {
+            border-color: #2ec4b6;
+            opacity: 0.7;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .checkbox-container input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--bat-yellow);
+            flex-shrink: 0;
+        }
+
+        .task-text.completed {
+            text-decoration: line-through;
+            color: var(--text-dim);
+        }
+
+        /* ANOTAÇÕES GERAIS */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .note-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            border: none;
+            background: transparent;
+            color: var(--bat-yellow);
+            font-size: 16px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .note-title:focus { outline: none; }
+
+        .note-body {
+            border: none;
+            background: transparent;
+            color: var(--text-color);
+            resize: none;
+            height: 120px;
+            font-size: 14px;
+        }
+
+        .note-body:focus { outline: none; }
+
+        /* CALENDÁRIO */
+        .calendar-embed {
+            width: 100%;
+            height: 600px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: #fff;
+        }
+
+        .flex-row { display: flex; gap: 10px; align-items: center; }
+        .danger-btn { background-color: #e71d36; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
+        .danger-btn:hover { background-color: #b51726; }
+        
+    </style>
+</head>
+<body>
+
+    <!-- ANIMAÇÃO DE ENTRADA -->
+    <div id="bat-intro-container"></div>
+
+    <!-- HEADER DO SISTEMA -->
+    <header>
+        <div class="header-left">
+            <!-- LOGO DA FACULDADE ATUALIZADA: POLI-UPE -->
+            <div class="poli-logo">
+                <span class="poli-logo-text">POLI - UPE</span>
+                <span class="poli-subtext">Escola Politécnica de PE</span>
+            </div>
+            <!-- LOGO BATMAN -->
+            <svg class="bat-logo-header" viewBox="0 0 24 24">
+                <path d="M12 2C11.5 4 10 5 8.5 5.5 7 6 5 5.5 3 5c0 3 1.5 6 3.5 7.5 2 1.5 4.5 1 5.5-.5.5.5.8.5 1.3 0 1 1.5 3.5 2 5.5.5 2-1.5 3.5-4.5 3.5-7.5-2 .5-4 .5-5.5 0C14 5 12.5 4 12 2z"/>
+            </svg>
+        </div>
+
+        <!-- NAVEGADOR -->
+        <nav class="nav-container">
+            <button class="nav-btn active" onclick="switchSection('financeiro', this)">Financeiro</button>
+            <button class="nav-btn" onclick="switchSection('estudos', this)">Estudos</button>
+            <button class="nav-btn" onclick="switchSection('academia', this)">Treino & Física</button>
+            <button class="nav-btn" onclick="switchSection('diario', this)">Diário do Batman</button>
+            <button class="nav-btn" onclick="switchSection('anotacoes', this)">Anotações</button>
+            <button class="nav-btn" onclick="switchSection('calendario', this)">Google Agenda</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- TASKBAR GLOBAL -->
+        <div class="taskbar-container">
+            <div class="taskbar-title">📌 Operações do Dia</div>
+            <div class="taskbar-items" id="global-taskbar">
+                <span class="task-badge">Cadastre tarefas nos estudos para visualizá-las aqui!</span>
+            </div>
+        </div>
+
+        <!-- SEÇÃO: FINANCEIRO -->
+        <section id="sect-financeiro" class="section-panel active">
+            <h2>Gestão Financeira Wayne</h2>
+            <div class="finance-grid">
+                <div class="card">
+                    <h3>Registrar Transação</h3>
+                    <div style="margin-top: 15px;">
+                        <div class="form-group">
+                            <label>Descrição</label>
+                            <input type="text" id="fin-desc" class="form-control" placeholder="Ex: Salário, Projeto, Bolsa">
+                        </div>
+                        <div class="form-group">
+                            <label>Valor (R$)</label>
+                            <input type="number" id="fin-val" class="form-control" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo de Fluxo</label>
+                            <select id="fin-type" class="form-control">
+                                <option value="income">🟢 Dinheiro Ganho (Receita)</option>
+                                <option value="expense">🔴 Dinheiro Gasto (Despesa)</option>
+                            </select>
+                        </div>
+                        <button class="btn" onclick="addTransaction()">Registrar Transação</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="finance-summary">
+                        <div class="summary-box recipe">
+                            <h4>Total Recebido</h4>
+                            <p id="total-income">R$ 0,00</p>
+                        </div>
+                        <div class="summary-box expense">
+                            <h4>Total Gasto</h4>
+                            <p id="total-expense">R$ 0,00</p>
+                        </div>
+                        <div class="summary-box total">
+                            <h4>Saldo Geral</h4>
+                            <p id="total-balance">R$ 0,00</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Histórico de Transações</h3>
+                        <div class="transaction-list" id="transaction-list" style="margin-top: 15px;">
+                            <!-- Injetado dinamicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: ESTUDOS -->
+        <section id="sect-estudos" class="section-panel">
+            <h2>Módulo de Estudos POLI-UPE</h2>
+            <div class="study-grid">
+                <div class="card">
+                    <h3>Matérias</h3>
+                    <div class="flex-row" style="margin: 15px 0;">
+                        <input type="text" id="new-subject" class="form-control" placeholder="Ex: Sistemas de Controle, Algoritmos">
+                        <button class="btn" style="width: auto;" onclick="addSubject()">+</button>
+                    </div>
+                    <div class="subject-list" id="subject-list">
+                        <!-- Injetado dinamicamente -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 id="current-subject-title">Selecione uma matéria</h3>
+                    <div id="subject-detail-content" style="display: none; margin-top: 15px;">
+                        <div class="flex-row" style="margin-bottom: 20px;">
+                            <input type="text" id="new-task-text" class="form-control" placeholder="Nova tarefa de estudo...">
+                            <button class="btn" style="width: auto;" onclick="addStudyTask()">Adicionar</button>
+                        </div>
+                        <div class="task-list-container" id="study-tasks-container">
+                            <!-- Injetado dinamicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: ACADEMIA (NOVO) -->
+        <section id="sect-academia" class="section-panel">
+            <h2>Preparação Física & Protocolo Força</h2>
+            <div class="workout-grid">
+                <div class="card">
+                    <h3>Planejar Exercício</h3>
+                    <div style="margin-top: 15px;">
+                        <div class="form-group">
+                            <label>Nome do Exercício</label>
+                            <input type="text" id="workout-name" class="form-control" placeholder="Ex: Supino Reto, Agachamento">
+                        </div>
+                        <div class="form-group">
+                            <label>Grupo Muscular</label>
+                            <select id="workout-group" class="form-control">
+                                <option value="Peito">Peito</option>
+                                <option value="Costas">Costas</option>
+                                <option value="Pernas">Pernas</option>
+                                <option value="Ombros">Ombros</option>
+                                <option value="Braços">Braços (Bíceps/Tríceps)</option>
+                                <option value="Core/Abdômen">Core / Abdômen</option>
+                            </select>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div class="form-group">
+                                <label>Séries</label>
+                                <input type="number" id="workout-sets" class="form-control" placeholder="4">
+                            </div>
+                            <div class="form-group">
+                                <label>Reps</label>
+                                <input type="text" id="workout-reps" class="form-control" placeholder="10-12">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Carga Inicial (kg)</label>
+                            <input type="number" id="workout-load" class="form-control" placeholder="60">
+                        </div>
+                        <button class="btn" onclick="addWorkoutExercise()">Adicionar à Ficha</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="workout-summary">
+                        <div class="summary-box workout-count">
+                            <h4>Exercícios Ativos</h4>
+                            <p id="total-exercises">0</p>
+                        </div>
+                        <div class="summary-box recipe">
+                            <h4>Concluídos</h4>
+                            <p id="completed-exercises">0</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Ficha de Treino Ativa</h3>
+                        <div class="workout-list" id="workout-list" style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
+                            <!-- Injetado dinamicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: DIÁRIO DO BATMAN -->
+        <section id="sect-diario" class="section-panel">
+            <h2>Diário de Bordo do Cavaleiro das Trevas</h2>
+            <div class="card">
+                <p style="color: var(--text-dim); margin-bottom: 15px;">"Registros táticos criptografados de Gotham e da rotina acadêmica."</p>
+                <textarea class="diary-textarea" id="bat-diary" placeholder="Digite aqui o seu relatório diário..." oninput="saveDiary()"></textarea>
+                <p style="font-size: 12px; color: var(--bat-yellow); margin-top: 5px;">⚡ Protocolo Wayne de salvamento automático ativado.</p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: ANOTAÇÕES GERAIS -->
+        <section id="sect-anotacoes" class="section-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>Bloco de Notas Rápidas</h2>
+                <button class="btn" style="width: auto;" onclick="createNewNote()">+ Nova Nota</button>
+            </div>
+            <div class="notes-grid" id="notes-container">
+                <!-- Injetado dinamicamente -->
+            </div>
+        </section>
+
+        <!-- SEÇÃO: GOOGLE CALENDÁRIO -->
+        <section id="sect-calendario" class="section-panel">
+            <h2>Sincronização de Calendário</h2>
+            <div class="card">
+                <p style="margin-bottom: 15px; color: var(--text-dim);">Conecte sua agenda do Google Agenda para espelhar prazos da POLI-UPE:</p>
+                <ol style="margin-left: 20px; margin-bottom: 20px; color: var(--text-dim); line-height: 1.6;">
+                    <li>Abra seu <a href="https://calendar.google.com" target="_blank" style="color: var(--bat-yellow);">Google Agenda</a> no computador.</li>
+                    <li>Vá em <strong>Configurações da Agenda</strong> -> <strong>Integrar Agenda</strong>.</li>
+                    <li>Copie o link do campo <strong>"Código de incorporação"</strong> (src do iframe) e cole-o no campo de verificação abaixo.</li>
+                </ol>
+                <div class="flex-row" style="margin-bottom: 20px;">
+                    <input type="text" id="calendar-url-input" class="form-control" placeholder="URL do iframe do Google Agenda">
+                    <button class="btn" style="width: auto;" onclick="saveCalendarUrl()">Sincronizar</button>
+                </div>
+                <div id="calendar-wrapper">
+                    <div style="text-align: center; padding: 50px; background-color: #121214; border: 1px dashed var(--border-color); border-radius: 8px;">
+                        Nenhuma agenda sincronizada no terminal de comando.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // ESTADO GLOBAL DO APLICATIVO
+        let state = {
+            transactions: [],
+            subjects: [],
+            diary: '',
+            notes: [],
+            calendarUrl: '',
+            workouts: [] // Lista de exercícios integrada ao Estado Wayne Tech
+        };
+
+        // Carregar do LocalStorage
+        function loadState() {
+            const saved = localStorage.getItem('wayne_tech_state');
+            if (saved) {
+                try {
+                    state = JSON.parse(saved);
+                } catch(e) {
+                    console.error("Falha ao recuperar base tática local", e);
+                }
+            }
+            state.transactions = state.transactions || [];
+            state.subjects = state.subjects || [];
+            state.diary = state.diary || '';
+            state.notes = state.notes || [];
+            state.calendarUrl = state.calendarUrl || '';
+            state.workouts = state.workouts || [];
+        }
+
+        function saveState() {
+            localStorage.setItem('wayne_tech_state', JSON.stringify(state));
+            renderAll();
+        }
+
+        // ALTERNAR SEÇÕES
+        function switchSection(sectionId, btnElement) {
+            document.querySelectorAll('.section-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(`sect-${sectionId}`).classList.add('active');
+            if (btnElement) btnElement.classList.add('active');
+        }
+
+        // ANIMAÇÃO DE ENTRADA: FLIGHT OF THE BATS
+        function runBatAnimation() {
+            const container = document.getElementById('bat-intro-container');
+            if (!container) return;
+            const numBats = 45;
+
+            for (let i = 0; i < numBats; i++) {
+                const bat = document.createElement('div');
+                bat.className = 'bat-particle';
+                
+                const xVal = (Math.random() - 0.5) * window.innerWidth * 1.6;
+                const yVal = -Math.random() * window.innerHeight * 1.6 - 150;
+                const rotVal = (Math.random() - 0.5) * 360;
+
+                bat.style.setProperty('--x', `${xVal}px`);
+                bat.style.setProperty('--y', `${yVal}px`);
+                bat.style.setProperty('--rot', `${rotVal}deg`);
+                
+                bat.style.left = `${window.innerWidth / 2}px`;
+                bat.style.top = `${window.innerHeight / 2}px`;
+                bat.style.animationDelay = `${Math.random() * 0.7}s`;
+
+                container.appendChild(bat);
+            }
+
+            setTimeout(() => {
+                container.style.opacity = '0';
+                setTimeout(() => {
+                    container.style.display = 'none';
+                }, 1000);
+            }, 2300);
+        }
+
+        // GESTÃO FINANCEIRA
+        function addTransaction() {
+            const desc = document.getElementById('fin-desc').value.trim();
+            const val = parseFloat(document.getElementById('fin-val').value);
+            const type = document.getElementById('fin-type').value;
+
+            if (!desc || isNaN(val) || val <= 0) {
+                alert("Insira os dados corretos para as finanças de Gotham.");
+                return;
+            }
+
+            state.transactions.push({
+                id: Date.now(),
+                desc,
+                value: val,
+                type
+            });
+
+            document.getElementById('fin-desc').value = '';
+            document.getElementById('fin-val').value = '';
+            saveState();
+        }
+
+        function renderFinance() {
+            const list = document.getElementById('transaction-list');
+            if (!list) return;
+            list.innerHTML = '';
+
+            let incSum = 0;
+            let expSum = 0;
+
+            state.transactions.forEach(t => {
+                if (t.type === 'income') {
+                    incSum += t.value;
+                } else {
+                    expSum += t.value;
+                }
+
+                const item = document.createElement('div');
+                item.className = `transaction-item ${t.type}`;
+                item.innerHTML = `
+                    <span>${t.desc}</span>
+                    <div style="display:flex; align-items:center; gap: 10px;">
+                        <span style="font-weight: bold;">R$ ${t.value.toFixed(2)}</span>
+                        <button class="danger-btn" style="padding: 2px 6px; font-size:11px;" onclick="deleteTransaction(${t.id})">X</button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+
+            document.getElementById('total-income').innerText = `R$ ${incSum.toFixed(2)}`;
+            document.getElementById('total-expense').innerText = `R$ ${expSum.toFixed(2)}`;
+            const balance = incSum - expSum;
+            const balElement = document.getElementById('total-balance');
+            balElement.innerText = `R$ ${balance.toFixed(2)}`;
+            balElement.style.color = balance >= 0 ? '#2ec4b6' : '#e71d36';
+        }
+
+        function deleteTransaction(id) {
+            state.transactions = state.transactions.filter(t => t.id !== id);
+            saveState();
+        }
+
+        // MÓDULO DE MATÉRIAS POLI-UPE
+        let activeSubjectId = null;
+
+        function addSubject() {
+            const nameInput = document.getElementById('new-subject');
+            const name = nameInput.value.trim();
+            if (!name) return;
+
+            state.subjects.push({
+                id: Date.now(),
+                name,
+                tasks: []
+            });
+
+            nameInput.value = '';
+            saveState();
+        }
+
+        function selectSubject(id) {
+            activeSubjectId = id;
+            renderAll();
+        }
+
+        function addStudyTask() {
+            const taskInput = document.getElementById('new-task-text');
+            const text = taskInput.value.trim();
+            if (!text || !activeSubjectId) return;
+
+            const subIdx = state.subjects.findIndex(s => s.id === activeSubjectId);
+            if (subIdx !== -1) {
+                state.subjects[subIdx].tasks.push({
+                    id: Date.now(),
+                    text,
+                    completed: false
+                });
+                taskInput.value = '';
+                saveState();
+            }
+        }
+
+        function toggleStudyTask(subjId, taskId) {
+            const subIdx = state.subjects.findIndex(s => s.id === subjId);
+            if (subIdx !== -1) {
+                const taskIdx = state.subjects[subIdx].tasks.findIndex(t => t.id === taskId);
+                if (taskIdx !== -1) {
+                    state.subjects[subIdx].tasks[taskIdx].completed = !state.subjects[subIdx].tasks[taskIdx].completed;
+                    saveState();
+                }
+            }
+        }
+
+        // GESTÃO DA TASKBAR DE STATUS
+        function renderTaskbar() {
+            const bar = document.getElementById('global-taskbar');
+            if (!bar) return;
+            bar.innerHTML = '';
+
+            let allTasks = [];
+            state.subjects.forEach(s => {
+                s.tasks.forEach(t => {
+                    allTasks.push({
+                        ...t,
+                        subjectName: s.name,
+                        subjId: s.id
+                    });
+                });
+            });
+
+            if (allTasks.length === 0) {
+                bar.innerHTML = `<span class="task-badge">Nenhum estudo agendado para hoje.</span>`;
+                return;
+            }
+
+            allTasks.forEach(t => {
+                const badge = document.createElement('span');
+                badge.className = `task-badge ${t.completed ? 'done' : ''}`;
+                badge.innerHTML = `
+                    <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="toggleStudyTask(${t.subjId}, ${t.id})">
+                    <span>[${t.subjectName}] ${t.text}</span>
+                `;
+                bar.appendChild(badge);
+            });
+        }
+
+        function renderStudies() {
+            const subList = document.getElementById('subject-list');
+            if (!subList) return;
+            subList.innerHTML = '';
+
+            state.subjects.forEach(s => {
+                const item = document.createElement('div');
+                item.className = `subject-item ${activeSubjectId === s.id ? 'active' : ''}`;
+                item.onclick = () => selectSubject(s.id);
+                item.innerHTML = `
+                    <span>${s.name}</span>
+                    <span style="font-size: 12px; color: var(--bat-yellow); font-weight: bold;">
+                        ${s.tasks.filter(t => t.completed).length}/${s.tasks.length}
+                    </span>
+                `;
+                subList.appendChild(item);
+            });
+
+            const activeSub = state.subjects.find(s => s.id === activeSubjectId);
+            const detailContainer = document.getElementById('subject-detail-content');
+            const detailTitle = document.getElementById('current-subject-title');
+            
+            if (activeSub) {
+                detailContainer.style.display = 'block';
+                detailTitle.innerText = `Matéria: ${activeSub.name}`;
+                
+                const tasksBox = document.getElementById('study-tasks-container');
+                tasksBox.innerHTML = '';
+
+                if (activeSub.tasks.length === 0) {
+                    tasksBox.innerHTML = '<p style="color: var(--text-dim);">Nenhuma tarefa ativa cadastrada para esta matéria.</p>';
+                } else {
+                    activeSub.tasks.forEach(t => {
+                        const row = document.createElement('div');
+                        row.className = `study-task-item ${t.completed ? 'completed' : ''}`;
+                        row.innerHTML = `
+                            <label class="checkbox-container">
+                                <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="toggleStudyTask(${activeSub.id}, ${t.id})">
+                                <span class="task-text ${t.completed ? 'completed' : ''}">${t.text}</span>
+                            </label>
+                            <button class="danger-btn" style="padding: 4px 10px;" onclick="deleteStudyTask(${activeSub.id}, ${t.id})">Remover</button>
+                        `;
+                        tasksBox.appendChild(row);
+                    });
+                }
+            } else {
+                if (detailContainer) detailContainer.style.display = 'none';
+                if (detailTitle) detailTitle.innerText = 'Selecione uma matéria';
+            }
+        }
+
+        function deleteStudyTask(subjId, taskId) {
+            const subIdx = state.subjects.findIndex(s => s.id === subjId);
+            if (subIdx !== -1) {
+                state.subjects[subIdx].tasks = state.subjects[subIdx].tasks.filter(t => t.id !== taskId);
+                saveState();
+            }
+        }
+
+        // NOVO: GESTÃO DO MÓDULO ACADEMIA
+        function addWorkoutExercise() {
+            const name = document.getElementById('workout-name').value.trim();
+            const group = document.getElementById('workout-group').value;
+            const sets = parseInt(document.getElementById('workout-sets').value) || 4;
+            const reps = document.getElementById('workout-reps').value.trim() || '10';
+            const load = parseFloat(document.getElementById('workout-load').value) || 0;
+
+            if (!name) {
+                alert("Por favor, digite o nome do exercício para otimizar os dados físicos.");
+                return;
+            }
+
+            state.workouts.push({
+                id: Date.now(),
+                name,
+                group,
+                sets,
+                reps,
+                load,
+                completed: false
+            });
+
+            document.getElementById('workout-name').value = '';
+            document.getElementById('workout-sets').value = '';
+            document.getElementById('workout-reps').value = '';
+            document.getElementById('workout-load').value = '';
+            saveState();
+        }
+
+        function toggleWorkoutExercise(id) {
+            const index = state.workouts.findIndex(w => w.id === id);
+            if (index !== -1) {
+                state.workouts[index].completed = !state.workouts[index].completed;
+                saveState();
+            }
+        }
+
+        function deleteWorkoutExercise(id) {
+            state.workouts = state.workouts.filter(w => w.id !== id);
+            saveState();
+        }
+
+        function renderWorkout() {
+            const list = document.getElementById('workout-list');
+            if (!list) return;
+            list.innerHTML = '';
+
+            const activeExercises = state.workouts.length;
+            const completedExercises = state.workouts.filter(w => w.completed).length;
+
+            document.getElementById('total-exercises').innerText = activeExercises;
+            document.getElementById('completed-exercises').innerText = completedExercises;
+
+            if (state.workouts.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-dim); text-align: center; padding: 20px;">Nenhum exercício tático agendado para o treino.</p>';
+                return;
+            }
+
+            state.workouts.forEach(w => {
+                const row = document.createElement('div');
+                row.className = `workout-task-item ${w.completed ? 'completed' : ''}`;
+                row.innerHTML = `
+                    <label class="checkbox-container">
+                        <input type="checkbox" ${w.completed ? 'checked' : ''} onchange="toggleWorkoutExercise(${w.id})">
+                        <div>
+                            <span class="task-text ${w.completed ? 'completed' : ''}" style="font-weight: bold; display: block;">
+                                ${w.name}
+                            </span>
+                            <span style="font-size: 11px; color: var(--text-dim);">
+                                [${w.group}] — ${w.sets}x${w.reps} | Carga: ${w.load}kg
+                            </span>
+                        </div>
+                    </label>
+                    <button class="danger-btn" style="padding: 5px 10px;" onclick="deleteWorkoutExercise(${w.id})">Remover</button>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        // DIÁRIO DO CAVALEIRO
+        function saveDiary() {
+            const content = document.getElementById('bat-diary').value;
+            state.diary = content;
+            localStorage.setItem('wayne_tech_state', JSON.stringify(state));
+        }
+
+        function renderDiary() {
+            const d = document.getElementById('bat-diary');
+            if (d) d.value = state.diary;
+        }
+
+        // NOTAS RÁPIDAS
+        function createNewNote() {
+            state.notes.push({
+                id: Date.now(),
+                title: 'Nota sem título',
+                body: 'Texto da anotação...'
+            });
+            saveState();
+        }
+
+        function updateNote(id, title, body) {
+            const idx = state.notes.findIndex(n => n.id === id);
+            if (idx !== -1) {
+                state.notes[idx].title = title;
+                state.notes[idx].body = body;
+                localStorage.setItem('wayne_tech_state', JSON.stringify(state));
+            }
+        }
+
+        function deleteNote(id) {
+            state.notes = state.notes.filter(n => n.id !== id);
+            saveState();
+        }
+
+        function renderNotes() {
+            const container = document.getElementById('notes-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            state.notes.forEach(n => {
+                const card = document.createElement('div');
+                card.className = 'note-card';
+                card.innerHTML = `
+                    <input type="text" class="note-title" value="${n.title}" oninput="updateNote(${n.id}, this.value, this.nextElementSibling.value)">
+                    <textarea class="note-body" oninput="updateNote(${n.id}, this.previousElementSibling.value, this.value)">${n.body}</textarea>
+                    <button class="danger-btn" style="width: 100%; font-size:12px; margin-top:5px;" onclick="deleteNote(${n.id})">Eliminar Registro</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // GOOGLE CALENDÁRIO SINC
+        function saveCalendarUrl() {
+            const urlInput = document.getElementById('calendar-url-input');
+            const url = urlInput.value.trim();
+            if (url) {
+                state.calendarUrl = url;
+                saveState();
+            }
+        }
+
+        function renderCalendar() {
+            const wrapper = document.getElementById('calendar-wrapper');
+            if (!wrapper) return;
+            if (state.calendarUrl) {
+                wrapper.innerHTML = `
+                    <iframe src="${state.calendarUrl}" style="border-width:0" width="100%" height="600" frameborder="0" scrolling="no" class="calendar-embed"></iframe>
+                `;
+                const input = document.getElementById('calendar-url-input');
+                if (input) input.value = state.calendarUrl;
+            }
+        }
+
+        // RENDER GERAL DO SISTEMA
+        function renderAll() {
+            renderFinance();
+            renderTaskbar();
+            renderStudies();
+            renderWorkout(); // Novo
+            renderDiary();
+            renderNotes();
+            renderCalendar();
+        }
+
+        // ONLOAD
+        window.onload = function() {
+            runBatAnimation();
+            loadState();
+            renderAll();
+        };
+    </script>
+</body>
+</html>
